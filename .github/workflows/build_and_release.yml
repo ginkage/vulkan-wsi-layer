@@ -3,7 +3,7 @@ name: Build and Release Debian Package
 on:
   push:
     branches:
-      - master
+      - main
   workflow_dispatch:
 
 jobs:
