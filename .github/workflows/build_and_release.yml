@@ -14,9 +14,10 @@ jobs:
     strategy:
       matrix:
         include:
-          # Rockchip RK3588 (libmali-rockchip): the CMake defaults.
+          # Rockchip RK3588 (libmali-rockchip): the system-uncached heap, and mesa-cix's rk/mesaaco zink, which
+          # trusts the Mali driver itself, so the layer reports it as it is (not layered on PanVK).
           - variant: rockchip
-            cmake_args: ""
+            cmake_args: "-DWSI_REPORT_LAYERED_DRIVER_DEFAULT=OFF"
             version_suffix: ""
           # CIX P1 (libmali-cix): CIX's libmali allocates from /dev/dma_heap/system, and mesa-cix's zink
           # trusts the Mali driver itself, so the layer reports it as it is (not layered on PanVK).

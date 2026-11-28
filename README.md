@@ -231,7 +231,7 @@ GitHub release per commit:
 
 | Variant | Version | CMake options | Used by |
 |---|---|---|---|
-| RK3588 | `1.3.276-1` | the defaults (`system-uncached` heap, Mali reported as layered on PanVK) | [libmali-rockchip](https://github.com/ginkage/libmali-rockchip) |
+| RK3588 | `1.3.276-1` | `-DWSI_REPORT_LAYERED_DRIVER_DEFAULT=OFF` (with the default `system-uncached` heap) | [libmali-rockchip](https://github.com/ginkage/libmali-rockchip) |
 | CIX P1 | `1.3.276-1+cix1` | `-DWSIALLOC_MEMORY_HEAP_NAME=system -DWSI_REPORT_LAYERED_DRIVER_DEFAULT=OFF -DWSI_DMABUF_HEAP_COHERENT=ON` | [libmali-cix](https://github.com/ginkage/libmali-cix), which bundles a pinned release |
 
 The libmali packages bundle the layer from a pinned release (`scripts/update_wsi.sh`); the packages here are
